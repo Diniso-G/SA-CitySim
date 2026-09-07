@@ -1,0 +1,19 @@
+#pragma once
+
+#include "city.hpp"
+
+class Simulation {
+    public:
+    Simulation(int startYear, City city);
+
+    void stepYear();
+
+    void stepYears(int numYears);
+
+    int getCurrentYear() const;
+    long getPopulation() const;
+
+    private:
+    int currentYear_;
+    City city_;
+};
