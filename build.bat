@@ -1,0 +1,18 @@
+@echo off
+setLocal
+
+set SRC_DIR=simulation
+set OUT_DIR=wasm
+set OUT_NAME=citysim
+
+if not exist %OUT_DIR% mkdir %OUT_DIR%
+
+em++ %SRC_DIR%\app.cpp %SRC_DIR%\simulation.cpp %SRC_DIR%\city.cpp %SRC_DIR%\population.cpp ^
+    -std=c++17 -O2 ^
+    -s MODULARIZE=1 ^
+    -s EXPORT_NAME="createCitySimModule" ^
+    -s EXPORTED_RUNTIME_METHODS="[\"ccall\",\"cwrap\"]" ^
+    -s EXPORTED_FUNCTIONS="[\"_app_start\",\"_app_step\",\"_app_reset\",\"_app_get_population\",\"_app_get_year\"]" ^
+    -o %OUT_DIR%\%OUT_NAME%.js
+
+echo Built %OUT_DIR%\%OUT_NAME%.js (+ .wasm) -- serve frontend/ over HTTP and open index.html.
