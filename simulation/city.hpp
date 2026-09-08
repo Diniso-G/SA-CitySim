@@ -12,7 +12,16 @@ class City {
     const std::string& getName() const;
     long getPopulation() const;
 
+    double getWaterDemandML() const;
+    double getElectricityDemandMW() const;
+    double getTrafficLoadPercent() const;
+
     private:
     std::string name_;
     Population population_;
+
+    static constexpr double WATER_PER_PERSON_ML = 0.00018;
+    static constexpr double ELECTRICITY_PER_PERSON_MW = 0.0008;
+    static constexpr double VEHICLE_OWNERSHIP_RATE = 0.15;
+    static constexpr double ROAD_NETWORK_CAPACITY_VEHICLES = 20000.0;
 };

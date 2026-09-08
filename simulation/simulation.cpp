@@ -20,3 +20,15 @@ int Simulation::getCurrentYear() const {
 long Simulation::getPopulation() const {
     return city_.getPopulation();
 }
+
+double Simulation::getWaterDemandML() const {
+    return city_.getWaterDemandML();
+}
+
+double Simulation::getElectricityDemandMW() const {
+    return city_.getElectricityDemandMW();
+}
+
+double Simulation::getTrafficLoadPercent() const {
+    return city_.getTrafficLoadPercent();
+}

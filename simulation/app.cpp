@@ -25,6 +25,12 @@ void app_step() {
     }
 }
 
+void app_step_years(int numYears) {
+    if (g_simulation != nullptr) {
+        g_simulation->stepYears(numYears);
+    }
+}
+
 void app_reset() {
     delete g_simulation;
     g_simulation = nullptr;
@@ -37,4 +43,16 @@ long app_get_population() {
 
 int app_get_year() {
     return g_simulation != nullptr ? g_simulation->getCurrentYear() : 0;
+}
+
+double app_get_water_demand() {
+    return g_simulation != nullptr ? g_simulation->getWaterDemandML() : 0.0;
+}
+
+double app_get_electricity_demand() {
+    return g_simulation != nullptr ? g_simulation->getElectricityDemandMW() : 0.0;
+}
+
+double app_get_traffic_load() {
+    return g_simulation != nullptr ? g_simulation->getTrafficLoadPercent() : 0.0;
 }

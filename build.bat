@@ -12,7 +12,7 @@ em++ %SRC_DIR%\app.cpp %SRC_DIR%\simulation.cpp %SRC_DIR%\city.cpp %SRC_DIR%\pop
     -s MODULARIZE=1 ^
     -s EXPORT_NAME="createCitySimModule" ^
     -s EXPORTED_RUNTIME_METHODS="[\"ccall\",\"cwrap\"]" ^
-    -s EXPORTED_FUNCTIONS="[\"_app_start\",\"_app_step\",\"_app_reset\",\"_app_get_population\",\"_app_get_year\"]" ^
+    -s EXPORTED_FUNCTIONS="[\"_app_start\",\"_app_step\",\"_app_reset\",\"_app_get_population\",\"_app_get_year\",\"_app_get_water_demand\",\"_app_get_electricity_demand\",\"_app_get_traffic_load\"]" ^
     -o %OUT_DIR%\%OUT_NAME%.js
 
 echo Built %OUT_DIR%\%OUT_NAME%.js (+ .wasm) -- serve frontend/ over HTTP and open index.html.

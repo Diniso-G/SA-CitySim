@@ -13,7 +13,12 @@ class Simulation {
     int getCurrentYear() const;
     long getPopulation() const;
 
+    double getWaterDemandML() const;
+    double getElectricityDemandMW() const;
+    double getTrafficLoadPercent() const;
+
     private:
     int currentYear_;
     City city_;
 };
+
