@@ -1,0 +1,40 @@
+#include "app.hpp"
+#include "simulation.hpp"
+#include "city.hpp"
+
+namespace {
+
+    Simulation* g_simulation = nullptr;
+
+    const int START_YEAR = 2026;
+    const long INITIAL_POPULATION = 100000;
+    const double INITIAL_GROWTH_RATE = 0.02;
+}
+
+void app_start() {
+    if (g_simulation != nullptr) {
+        return;
+    }
+    City city("Gwabs", INITIAL_POPULATION, INITIAL_GROWTH_RATE);
+    g_simulation = new Simulation(START_YEAR, city);
+}
+
+void app_step() {
+    if (g_simulation != nullptr) {
+        g_simulation->stepYear();
+    }
+}
+
+void app_reset() {
+    delete g_simulation;
+    g_simulation = nullptr;
+    app_start();
+}
+
+long app_get_population() {
+    return g_simulation != nullptr ? g_simulation->getPopulation() : 0;
+}
+
+int app_get_year() {
+    return g_simulation != nullptr ? g_simulation->getCurrentYear() : 0;
+}
