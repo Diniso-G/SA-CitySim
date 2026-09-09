@@ -1,6 +1,6 @@
 #pragma once
 
-#include <emcripten/emscripten.h>
+#include <emscripten/emscripten.h>
 
 extern "C" {
     EMSCRIPTEN_KEEPALIVE void app_start();
@@ -12,6 +12,6 @@ extern "C" {
     EMSCRIPTEN_KEEPALIVE int app_get_year();
 
     EMSCRIPTEN_KEEPALIVE double app_get_water_demand();
-    EMSCRIPTEN_KEEPALIVE double app_get_electricty_demand();
+    EMSCRIPTEN_KEEPALIVE double app_get_electricity_demand();
     EMSCRIPTEN_KEEPALIVE double app_get_traffic_load();
 }

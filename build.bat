@@ -1,6 +1,8 @@
 @echo off
 setLocal
 
+call C:\dev\emsdk\emsdk_env.bat
+
 set SRC_DIR=simulation
 set OUT_DIR=wasm
 set OUT_NAME=citysim

@@ -7,10 +7,42 @@
     </head>
     <body>
         <h1>SA-CitySim</h1>
-        <p>Year: <span id="year">-</span></p>
-        <p>Population: <span id="population">-</span></p>
-        <button id="stepBtn">Step one year</button>
-        <button id="resetBtn">Reset</button>
+        <p class="disclaimer">Simulated data-fictional</p>
+
+        <div class="dashboard">
+            <div class="metric">
+                <span class="label">Population</span>
+                <span class="value" id="population">-</span>
+            </div>
+            <div class="metric">
+                <span class="label">Electricity</span>
+                <span class="value" id="electricity">-</span>
+                <span class="unit">MW</span>
+            </div>
+            <div class="metric">
+                <span class="label">Water</span>
+                <span class="value" id="water">-</span>
+                <span class="unit">ML/day</span>
+            </div>
+            <div class="metric">
+                <span class="label">Traffic</span>
+                <span class="value" id="traffic">-</span>
+                <span class="unit">%</span>
+            </div>
+        </div>
+
+        <div class="clock">
+            <span class="year-label">YEAR</span>
+            <span class="year" id="year">-</span>
+        </div>
+        
+        <div class="controls">
+            <button id="stepBtn">Step one year</button>
+            <button id="step5Btn">Step five years</button>
+            <button id="step10Btn">Step ten years</button>
+            <button id="playBtn">Play</button>
+            <button id="resetBtn">Reset</button>
+        </div>
 
         <script src="../wasm/citysim.js"></script>
         <script src="main.js"></script>
