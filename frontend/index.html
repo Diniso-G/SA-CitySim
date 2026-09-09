@@ -4,6 +4,14 @@
         <meta charset="UTF-8">
         <title>SA-CitySim</title>
         <link rel="stylesheet" href="style.css">
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+                }
+            }
+        </script>
     </head>
     <body>
         <h1>SA-CitySim</h1>
@@ -31,6 +39,8 @@
             </div>
         </div>
 
+        <div id="cityView"></div>
+
         <div class="clock">
             <span class="year-label">YEAR</span>
             <span class="year" id="year">-</span>
@@ -45,6 +55,6 @@
         </div>
 
         <script src="../wasm/citysim.js"></script>
-        <script src="main.js"></script>
+        <script type="module" src="main.js"></script>
     </body>
 </html>
