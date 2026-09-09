@@ -1,6 +1,7 @@
 createCitySimModule().then((Module) => {
     const appStart = Module.cwrap('app_start', null, []);
     const appStep = Module.cwrap('app_step', null, []);
+    const appStepYears = Module.cwrap('app_step_years', null, ['number']);
     const appReset = Module.cwrap('app_reset', null, []);
     const appGetPopulation = Module.cwrap('app_get_population', 'number', []);
     const appGetYear = Module.cwrap('app_get_year', 'number', []);
