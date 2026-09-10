@@ -32,3 +32,30 @@ double Simulation::getElectricityDemandMW() const {
 double Simulation::getTrafficLoadPercent() const {
     return city_.getTrafficLoadPercent();
 }
+
+double Simulation::getElectricityCapacityMW() const {
+    return city_.getElectricityCapacityMW();
+}
+
+double Simulation::getElectricityDeficitMW() const {
+    return city_.getElectricityDeficitMW();
+}
+
+bool Simulation::isElectricityOverloaded() const {
+    return city_.isElectricityOverloaded();
+}
+
+double Simulation::getWaterCapacityML() const {
+    return city_.getWaterCapacityML();
+}
+
+double Simulation::getWaterDeficitML() const {
+    return city_.getWaterDeficitML();
+}
+
+bool Simulation::isWaterOverloaded() const {
+    return city_.isWaterOverloaded();
+}
+
+
+

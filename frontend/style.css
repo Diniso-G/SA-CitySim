@@ -92,3 +92,30 @@ h1 {
 #cityView canvas {
     display: block;
 }
+
+.events {
+    text-align: left;
+    background: #161d2b;
+    border: 1px solid #232c3f;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.events h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #8592a6;
+}
+
+.events ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.events li {
+    padding: 3px 0;
+}

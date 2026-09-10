@@ -17,6 +17,14 @@ class Simulation {
     double getElectricityDemandMW() const;
     double getTrafficLoadPercent() const;
 
+    double getElectricityCapacityMW() const;
+    double getElectricityDeficitMW() const;
+    bool isElectricityOverloaded() const;
+
+    double getWaterCapacityML() const;
+    double getWaterDeficitML() const;
+    bool isWaterOverloaded() const;
+
     private:
     int currentYear_;
     City city_;

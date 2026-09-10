@@ -12,6 +12,14 @@ createCitySimModule().then((Module) => {
     const appGetElectricityDemand = Module.cwrap('app_get_electricity_demand', 'number', []);
     const appGetTrafficLoad = Module.cwrap('app_get_traffic_load', 'number', []);
 
+    const appGetElectricityCapacity = Module.cwrap('app_get_electricity_capacity', 'number', []);
+    const appGetElectricityDeficit = Module.cwrap('app_get_electricity_deficit', 'number', []);
+    const appIsElectrictyOverloaded = Module.cwrap('app_is_electricity_overloaded', 'number', []);
+
+    const appGetWaterCapacity = Module.cwrap('app_get_water_capacity', 'number', []);
+    const appGetWaterDeficit = Module.cwrap('app_get_water_deficit', 'number', []);
+    const appIsWaterOverloaded = Module.cwrap('app_is_water_overloaded', 'number', []);
+
     const yearEl = document.getElementById('year');
     const populationEl = document.getElementById('population');
 
@@ -31,6 +39,14 @@ createCitySimModule().then((Module) => {
         const waterDemandML = appGetWaterDemand();
         const trafficPercent = appGetTrafficLoad();
 
+        const electricityCapacityMW = appGetElectricityCapacity();
+        const electricityDeficitMW = appGetElectricityDeficit();
+        const electricityOverloaded = appIsElectrictyOverloaded() === 1;
+
+        const waterCapacityML = appGetWaterCapacity();
+        const waterDeficitML = appGetWaterDeficit();
+        const waterOverloaded = appIsWaterOverloaded() === 1;
+
         yearEl.textContent = appGetYear();
         populationEl.textContent = population.toLocaleString();
 
@@ -38,7 +54,29 @@ createCitySimModule().then((Module) => {
         electricityEl.textContent = electricityDemandMW.toFixed(1);
         trafficEl.textContent = trafficPercent.toFixed(0);
 
-        cityView.update({ population, electricityDemandMW, waterDemandML, trafficPercent});
+        cityView.update({ population, trafficPercent, electricityOverloaded, electricityUsageRatio: electricityDemandMW / electricityCapacityMW, waterOverloaded, waterUsageRatio: waterDemandML / waterCapacityML});
+
+        renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, trafficPercent});
+    }
+
+    function renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, trafficPercent}) {
+        const items = [];
+        if (electricityOverloaded) {
+            items.push(`^ Electricity deficit: ${electricityDeficitMW.toFixed(1)} MW short of demand`);
+        }
+        if (waterOverloaded) {
+            items.push(`^ Water deficit: ${waterDeficitML.toFixed(1)} ML/day short of demand`);
+        }
+        if (trafficPercent >= 90) {
+            items.push(`^ Serve road congestion`);
+        } else if (trafficPercent >= 60) {
+            items.push(`^Rising traffic congestions`);
+        }
+        if (items.length === 0) {
+            items.push("~ All systems are stable");
+        }
+
+        eventsEL.innerHTML = items.map((text) => `<li>${text}</li>`).join('');
     }
 
     function stopPlaying() {

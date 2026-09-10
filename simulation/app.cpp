@@ -56,3 +56,27 @@ double app_get_electricity_demand() {
 double app_get_traffic_load() {
     return g_simulation != nullptr ? g_simulation->getTrafficLoadPercent() : 0.0;
 }
+
+double app_get_electricity_capacity() {
+    return g_simulation != nullptr ? g_simulation->getElectricityCapacityMW() : 0.0;
+}
+
+double app_get_electricity_deficit() {
+    return g_simulation != nullptr ? g_simulation->getElectricityDeficitMW() : 0.0;
+}
+
+int app_is_electricity_overloaded() {
+    return g_simulation != nullptr && g_simulation->isElectricityOverloaded() ? 1 : 0;
+}
+
+double app_get_water_capacity() {
+    return g_simulation != nullptr ? g_simulation->getWaterCapacityML() : 0.0;
+}
+
+double app_get_water_deficit() {
+    return g_simulation != nullptr ? g_simulation->getWaterDeficitML() : 0.0;
+}
+
+int app_is_water_overloaded() {
+    return g_simulation != nullptr && g_simulation->isWaterOverloaded() ? 1 : 0;
+}

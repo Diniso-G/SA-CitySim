@@ -126,6 +126,12 @@ export class CityVisualization {
         return 0x2ecc71;
     }
 
+    static _infrastructureColor(isOverloaded, usageRatio) {
+        if (isOverloaded) return 0xe74c3c;
+        if (usageRatio >= 0.8) return 0xf1c40f;
+        return 0x2ecc71;
+    }
+
     update(stats) {
         const growthFactor = stats.population / 100000;
         this.buildings.forEach((building, i) => {
@@ -133,12 +139,18 @@ export class CityVisualization {
             building.scale.y = targetHeight;
             building.position.y = targetHeight / 2;
         });
-
+        
         this.roadMesh.material.color.setHex(CityVisualization._statusColor(stats.trafficPercent, 60, 90));
-
+/*
         this.pylonMesh.material.color.setHex(CityVisualization._statusColor(stats.electricityDemandMW, 70, 95));
 
         this.waterMesh.material.color.setHex(CityVisualization._statusColor(stats.waterDemandML, 14, 19));
+
+        */
+
+        this.pylonMesh.material.color.setHex(CityVisualization._infrastructureColor(stats.electricityOverloaded, stats.electricityUsageRatio));
+
+        this.waterMesh.material.color.setHex(CityVisualization._infrastructureColor(stats.waterOverloaded, stats.waterUsageRatio));
     }
 
     handleResize(canvasContainer) {

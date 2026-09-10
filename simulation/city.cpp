@@ -1,10 +1,14 @@
 #include "city.hpp"
 #include <algorithm>
 
-City::City(const std::string& name, long initialPopulation, double growthRate) : name_(name), population_(initialPopulation, growthRate) {}
+City::City(const std::string& name, long initialPopulation, double growthRate) 
+: name_(name), population_(initialPopulation, growthRate), electricity_(INITIAL_ELECTRICITY_CAPACITY_MW),
+water_(INITIAL_WATER_CAPACITY_ML) {}
 
 void City::stepYear() {
     population_.stepYear();
+    electricity_.updateDemand(getElectricityDemandMW());
+    water_.updateDemand(getWaterDemandML());
 }
 
 const std::string& City::getName() const {
@@ -29,3 +33,34 @@ double City::getTrafficLoadPercent() const {
     return std::min(loadPercent, 100.0);
 }
 
+double City::getElectricityCapacityMW() const {
+    return electricity_.getCapacityMW();
+}
+
+double City::getElectricityDeficitMW() const {
+    return electricity_.getDeficitMW();
+}
+
+bool City::isElectricityOverloaded() const {
+    return electricity_.isOverloaded();
+}
+
+double City::getWaterCapacityML() const {
+    return water_.getCapacityML();
+}
+
+double City::getWaterDeficitML() const {
+    return water_.getDeficitML();
+}
+
+bool City::isWaterOverloaded() const {
+    return water_.isOverloaded();
+}
+
+void City::setElectricityCapacityMW(double capacityMW) {
+    electricity_.setCapacityMW(capacityMW);
+}
+
+void City::setWaterCapacityML(double capacityML) {
+    water_.setCapacityML(capacityML);
+}
