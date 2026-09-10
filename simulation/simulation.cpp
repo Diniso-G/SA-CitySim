@@ -28,10 +28,10 @@ double Simulation::getWaterDemandML() const {
 double Simulation::getElectricityDemandMW() const {
     return city_.getElectricityDemandMW();
 }
-
+/*
 double Simulation::getTrafficLoadPercent() const {
     return city_.getTrafficLoadPercent();
-}
+}*/
 
 double Simulation::getElectricityCapacityMW() const {
     return city_.getElectricityCapacityMW();
@@ -57,5 +57,25 @@ bool Simulation::isWaterOverloaded() const {
     return city_.isWaterOverloaded();
 }
 
+int Simulation::getRoadCount() const {
+    return city_.getRoadCount();
+}
 
+const std::string& Simulation::getRoadName(int index) const {
+    return city_.getRoadName(index);
+}
 
+double Simulation::getRoadCongestionPercent(int index) const {
+    return city_.getRoadCongestionPercent(index);
+}
+
+double Simulation::getAverageCongestionPercent() const {
+    return city_.getAverageCongestionPercent();
+}
+double Simulation::getMaxCongestionPercent() const {
+    return city_.getMaxCongestionPercent();
+}
+
+int Simulation::getMostCongestedRoadIndex() const {
+    return city_.getMostCongestedRoadIndex();
+}

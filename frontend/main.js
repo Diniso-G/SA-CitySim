@@ -10,7 +10,7 @@ createCitySimModule().then((Module) => {
 
     const appGetWaterDemand = Module.cwrap('app_get_water_demand', 'number', []);
     const appGetElectricityDemand = Module.cwrap('app_get_electricity_demand', 'number', []);
-    const appGetTrafficLoad = Module.cwrap('app_get_traffic_load', 'number', []);
+    //const appGetTrafficLoad = Module.cwrap('app_get_traffic_load', 'number', []);
 
     const appGetElectricityCapacity = Module.cwrap('app_get_electricity_capacity', 'number', []);
     const appGetElectricityDeficit = Module.cwrap('app_get_electricity_deficit', 'number', []);
@@ -20,6 +20,12 @@ createCitySimModule().then((Module) => {
     const appGetWaterDeficit = Module.cwrap('app_get_water_deficit', 'number', []);
     const appIsWaterOverloaded = Module.cwrap('app_is_water_overloaded', 'number', []);
 
+    const appGetRoadCount = Module.cwrap('app_get_road_count', 'number', []);
+    const appGetRoadName = Module.cwrap('app_get_road_name', 'string', ['number']);
+    const appGetRoadCongestion = Module.cwrap('app_get_road_congestion', 'number', ['number']);
+    const appGetAverageCongestion = Module.cwrap('app_get_average_congestion', 'number', []);
+    const appGetMaxCongestion = Module.cwrap('app_get_max_congestion', 'number', []);
+
     const yearEl = document.getElementById('year');
     const populationEl = document.getElementById('population');
 
@@ -27,6 +33,8 @@ createCitySimModule().then((Module) => {
     const electricityEl = document.getElementById('electricity');
     const trafficEl = document.getElementById('traffic');
     const playBtn = document.getElementById('playBtn');
+    const eventsEL = document.getElementById('events');
+    const roadListEL = document.getElementById('roadList');
 
     const cityView = new CityVisualization(document.getElementById('cityView'));
 
@@ -37,7 +45,7 @@ createCitySimModule().then((Module) => {
         const population = appGetPopulation();
         const electricityDemandMW = appGetElectricityDemand();
         const waterDemandML = appGetWaterDemand();
-        const trafficPercent = appGetTrafficLoad();
+        //const trafficPercent = appGetTrafficLoad();
 
         const electricityCapacityMW = appGetElectricityCapacity();
         const electricityDeficitMW = appGetElectricityDeficit();
@@ -47,19 +55,34 @@ createCitySimModule().then((Module) => {
         const waterDeficitML = appGetWaterDeficit();
         const waterOverloaded = appIsWaterOverloaded() === 1;
 
+        const averageCongestion = appGetAverageCongestion();
+        const maxCongestion = appGetMaxCongestion();
+
         yearEl.textContent = appGetYear();
         populationEl.textContent = population.toLocaleString();
 
         waterEl.textContent = waterDemandML.toFixed(1);
         electricityEl.textContent = electricityDemandMW.toFixed(1);
-        trafficEl.textContent = trafficPercent.toFixed(0);
+        trafficEl.textContent = averageCongestion.toFixed(0);
 
-        cityView.update({ population, trafficPercent, electricityOverloaded, electricityUsageRatio: electricityDemandMW / electricityCapacityMW, waterOverloaded, waterUsageRatio: waterDemandML / waterCapacityML});
-
-        renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, trafficPercent});
+        cityView.update({ population, trafficPercent:maxCongestion, electricityOverloaded, electricityUsageRatio: electricityDemandMW / electricityCapacityMW, waterOverloaded, waterUsageRatio: waterDemandML / waterCapacityML});
+        
+        renderRoadList();
+        renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion});
     }
 
-    function renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, trafficPercent}) {
+    function renderRoadList() {
+        const roadCount = appGetRoadCount();
+        const items = [];
+        for (let i = 0; i < roadCount; ++i) {
+            const name = appGetRoadName(i);
+            const congestion = appGetRoadCongestion(i);
+            items.push(`<li><span>${name}</span><span>${congestion.toFixed(0)}%</span></li>`);
+        }
+        roadListEL.innerHTML = items.join('');
+    }
+
+    function renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion}) {
         const items = [];
         if (electricityOverloaded) {
             items.push(`^ Electricity deficit: ${electricityDeficitMW.toFixed(1)} MW short of demand`);
@@ -67,15 +90,14 @@ createCitySimModule().then((Module) => {
         if (waterOverloaded) {
             items.push(`^ Water deficit: ${waterDeficitML.toFixed(1)} ML/day short of demand`);
         }
-        if (trafficPercent >= 90) {
-            items.push(`^ Serve road congestion`);
-        } else if (trafficPercent >= 60) {
-            items.push(`^Rising traffic congestions`);
+        if (maxCongestion >= 90) {
+            items.push(`^ Serve road congestion on atleast one route`);
+        } else if (maxCongestion >= 60) {
+            items.push(`^Rising traffic congestion on at least one route`);
         }
         if (items.length === 0) {
             items.push("~ All systems are stable");
         }
-
         eventsEL.innerHTML = items.map((text) => `<li>${text}</li>`).join('');
     }
 

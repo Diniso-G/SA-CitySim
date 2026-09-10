@@ -1,6 +1,7 @@
 #pragma once
 
 #include "city.hpp"
+#include <string>
 
 class Simulation {
     public:
@@ -15,7 +16,7 @@ class Simulation {
 
     double getWaterDemandML() const;
     double getElectricityDemandMW() const;
-    double getTrafficLoadPercent() const;
+   // double getTrafficLoadPercent() const;
 
     double getElectricityCapacityMW() const;
     double getElectricityDeficitMW() const;
@@ -24,6 +25,13 @@ class Simulation {
     double getWaterCapacityML() const;
     double getWaterDeficitML() const;
     bool isWaterOverloaded() const;
+
+    int getRoadCount() const;
+    const std::string& getRoadName(int index) const;
+    double getRoadCongestionPercent(int index) const;
+    double getAverageCongestionPercent() const;
+    double getMaxCongestionPercent() const;
+    int getMostCongestedRoadIndex() const;
 
     private:
     int currentYear_;

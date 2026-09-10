@@ -1,6 +1,7 @@
 #include "app.hpp"
 #include "simulation.hpp"
 #include "city.hpp"
+#include <string>
 
 namespace {
 
@@ -52,10 +53,10 @@ double app_get_water_demand() {
 double app_get_electricity_demand() {
     return g_simulation != nullptr ? g_simulation->getElectricityDemandMW() : 0.0;
 }
-
+/*
 double app_get_traffic_load() {
     return g_simulation != nullptr ? g_simulation->getTrafficLoadPercent() : 0.0;
-}
+}*/
 
 double app_get_electricity_capacity() {
     return g_simulation != nullptr ? g_simulation->getElectricityCapacityMW() : 0.0;
@@ -79,4 +80,30 @@ double app_get_water_deficit() {
 
 int app_is_water_overloaded() {
     return g_simulation != nullptr && g_simulation->isWaterOverloaded() ? 1 : 0;
+}
+
+int app_get_road_count() {
+    return g_simulation != nullptr ? g_simulation->getRoadCount() : 0;
+}
+
+const char* app_get_road_name(int index) {
+    static std::string buffer;
+    buffer = (g_simulation != nullptr) ? g_simulation->getRoadName(index) : "";
+    return buffer.c_str();
+}
+
+double app_get_road_congestion(int index) {
+    return g_simulation != nullptr ? g_simulation->getRoadCongestionPercent(index) : 0.0;
+}
+
+double app_get_average_congestion() {
+    return g_simulation != nullptr ? g_simulation->getAverageCongestionPercent() : 0.0;
+}
+
+double app_get_max_congestion() {
+    return g_simulation != nullptr ? g_simulation->getMaxCongestionPercent() : 0.0;
+}
+
+int app_get_most_congested_road_index() {
+    return g_simulation != nullptr ? g_simulation->getMostCongestedRoadIndex() : -1;
 }

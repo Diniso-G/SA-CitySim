@@ -1,0 +1,30 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+struct Road {
+    std::string name;
+    int fromDistrict, toDistrict;
+    double capacityVehicles, currentVehicles;
+};
+
+class Transport {
+    public:
+    Transport();
+
+    void updateTraffic(const std::vector<double>& vehiclesPerDistrict);
+
+    int getRoadCount() const;
+    const std::string& getRoadName(int index) const;
+    double getRoadCongestionPercent(int index) const;
+
+    double getAverageCongestionPercent() const;
+    double getMaxCongestionPercent() const;
+    int getMostCongestedRoadIndex() const;
+
+    private:
+    std::vector<Road> roads_;
+
+    static double congestionPercent(const Road& road);
+};

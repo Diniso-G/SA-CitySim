@@ -13,7 +13,7 @@ extern "C" {
 
     EMSCRIPTEN_KEEPALIVE double app_get_water_demand();
     EMSCRIPTEN_KEEPALIVE double app_get_electricity_demand();
-    EMSCRIPTEN_KEEPALIVE double app_get_traffic_load();
+    //EMSCRIPTEN_KEEPALIVE double app_get_traffic_load();
 
     EMSCRIPTEN_KEEPALIVE double app_get_electricity_capacity();
     EMSCRIPTEN_KEEPALIVE double app_get_electricity_deficit();
@@ -22,4 +22,11 @@ extern "C" {
     EMSCRIPTEN_KEEPALIVE double app_get_water_capacity();
     EMSCRIPTEN_KEEPALIVE double app_get_water_deficit();
     EMSCRIPTEN_KEEPALIVE int app_is_water_overloaded();
+
+    EMSCRIPTEN_KEEPALIVE int app_get_road_count();
+    EMSCRIPTEN_KEEPALIVE const char* app_get_road_name(int index);
+    EMSCRIPTEN_KEEPALIVE double app_get_road_congestion(int index);
+    EMSCRIPTEN_KEEPALIVE double app_get_average_congestion();
+    EMSCRIPTEN_KEEPALIVE double app_get_max_congestion();
+    EMSCRIPTEN_KEEPALIVE int app_get_most_congested_road_index();
 }
