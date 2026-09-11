@@ -16,6 +16,9 @@ class Simulation {
 
     double getWaterDemandML() const;
     double getElectricityDemandMW() const;
+
+    double getSchoolDemandStudents() const;
+    double getHospitalDemandBeds() const;
    // double getTrafficLoadPercent() const;
 
     double getElectricityCapacityMW() const;
@@ -25,6 +28,14 @@ class Simulation {
     double getWaterCapacityML() const;
     double getWaterDeficitML() const;
     bool isWaterOverloaded() const;
+
+    double getSchoolCapacityStudents() const;
+    double getSchoolDeficitStudents() const;
+    bool isSchoolOverloaded() const;
+
+    double getHospitalCapacityBeds() const;
+    double getHospitalDeficitBeds() const;
+    bool isHospitalOverloaded() const;
 
     int getRoadCount() const;
     const std::string& getRoadName(int index) const;

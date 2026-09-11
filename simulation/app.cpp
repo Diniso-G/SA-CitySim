@@ -82,6 +82,38 @@ int app_is_water_overloaded() {
     return g_simulation != nullptr && g_simulation->isWaterOverloaded() ? 1 : 0;
 }
 
+double app_get_school_demand() {
+    return g_simulation != nullptr ? g_simulation->getSchoolDemandStudents() : 0.0;
+}
+
+double app_get_hospital_demand() {
+    return g_simulation != nullptr ? g_simulation->getHospitalDemandBeds() : 0.0;
+}
+
+double app_get_school_capacity() {
+    return g_simulation != nullptr ? g_simulation->getSchoolCapacityStudents() : 0.0;
+}
+
+double app_get_school_deficit() {
+    return g_simulation != nullptr ? g_simulation->getSchoolDeficitStudents() : 0.0;
+}
+
+int app_is_school_overloaded() {
+    return g_simulation != nullptr && g_simulation->isSchoolOverloaded() ? 1 : 0;
+}
+
+double app_get_hospital_capacity() {
+    return g_simulation != nullptr ? g_simulation->getHospitalCapacityBeds() : 0.0;
+}
+
+double app_get_hospital_deficit() {
+    return g_simulation != nullptr ? g_simulation->getHospitalDeficitBeds() : 0.0;
+}
+
+int app_is_hospital_overloaded() {
+    return g_simulation != nullptr && g_simulation->isHospitalOverloaded() ? 1 : 0;
+}
+
 int app_get_road_count() {
     return g_simulation != nullptr ? g_simulation->getRoadCount() : 0;
 }

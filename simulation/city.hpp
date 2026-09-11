@@ -6,6 +6,8 @@
 #include "electricity.hpp"
 #include "water.hpp"
 #include "transport.hpp"
+#include "school.hpp"
+#include "hospital.hpp"
 
 class City {
     public:
@@ -20,6 +22,9 @@ class City {
     double getElectricityDemandMW() const;
     //double getTrafficLoadPercent() const;
 
+    double getSchoolDemandStudents() const;
+    double getHospitalDemandBeds() const;
+
     double getElectricityCapacityMW() const;
     double getElectricityDeficitMW() const;
     bool isElectricityOverloaded() const;
@@ -28,8 +33,19 @@ class City {
     double getWaterDeficitML() const;
     bool isWaterOverloaded() const;
 
+    double getSchoolCapacityStudents() const;
+    double getSchoolDeficitStudents() const;
+    bool isSchoolOverloaded() const;
+
+    double getHospitalCapacityBeds() const;
+    double getHospitalDeficitBeds() const;
+    bool isHospitalOverloaded() const;
+
     void setElectricityCapacityMW(double capacityMW);
     void setWaterCapacityML(double capacityML);
+
+    void setSchoolCapacityStudents(double capacityStudents);
+    void setHospitalCapacityBeds(double capacityBeds);
 
     int getRoadCount() const;
     const std::string& getRoadName(int index) const;
@@ -45,6 +61,9 @@ class City {
     Water water_;
     Transport transport_;
 
+    School school_;
+    Hospital hospital_;
+
     static constexpr double WATER_PER_PERSON_ML = 0.00018;
     static constexpr double ELECTRICITY_PER_PERSON_MW = 0.0008;
     static constexpr double VEHICLE_OWNERSHIP_RATE = 0.15;
@@ -54,6 +73,11 @@ class City {
     static constexpr double INITIAL_WATER_CAPACITY_ML = 20.0;
 
     static constexpr int NUM_DISTRICTS = 5;
+
+    static constexpr double INITIAL_SCHOOL_CAPACITY_STUDENTS = 21000.0;
+    static constexpr double INITIAL_HOSPITAL_CAPACITY_BEDS = 280.0;
+    static constexpr double SCHOOL_AGE_FRACTION = 0.22;
+    static constexpr double HOSPITAL_BEDS_PER_CAPITA = 0.003;
 
     std::vector<double> calculateVehiclesPerDistrict() const;
 };

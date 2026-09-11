@@ -20,6 +20,17 @@ createCitySimModule().then((Module) => {
     const appGetWaterDeficit = Module.cwrap('app_get_water_deficit', 'number', []);
     const appIsWaterOverloaded = Module.cwrap('app_is_water_overloaded', 'number', []);
 
+    const appGetSchoolDemand = Module.cwrap('app_get_school_demand', 'number', []);
+    const appGetHospitalDemand = Module.cwrap('app_get_hospital_demand', 'number', []);
+  
+    const appGetSchoolCapacity = Module.cwrap('app_get_school_capacity', 'number', []);
+    const appGetSchoolDeficit = Module.cwrap('app_get_school_deficit', 'number', []);
+    const appIsSchoolOverloaded = Module.cwrap('app_is_school_overloaded', 'number', []);
+
+    const appGetHospitalCapacity = Module.cwrap('app_get_hospital_capacity', 'number', []);
+    const appGetHospitalDeficit = Module.cwrap('app_get_hospital_deficit', 'number', []);
+    const appIsHospitalOverloaded = Module.cwrap('app_is_hospital_overloaded', 'number', []);
+
     const appGetRoadCount = Module.cwrap('app_get_road_count', 'number', []);
     const appGetRoadName = Module.cwrap('app_get_road_name', 'string', ['number']);
     const appGetRoadCongestion = Module.cwrap('app_get_road_congestion', 'number', ['number']);
@@ -32,6 +43,10 @@ createCitySimModule().then((Module) => {
     const waterEl = document.getElementById('water');
     const electricityEl = document.getElementById('electricity');
     const trafficEl = document.getElementById('traffic');
+
+    const schoolsEl = document.getElementById('schools');
+    const hospitalsEl = document.getElementById('hospitals');
+
     const playBtn = document.getElementById('playBtn');
     const eventsEL = document.getElementById('events');
     const roadListEL = document.getElementById('roadList');
@@ -55,6 +70,15 @@ createCitySimModule().then((Module) => {
         const waterDeficitML = appGetWaterDeficit();
         const waterOverloaded = appIsWaterOverloaded() === 1;
 
+        const schoolDemand = appGetSchoolDemand();
+        const hospitalDemand = appGetHospitalDemand();
+
+        const schoolDeficit = appGetSchoolDeficit();
+        const schoolOverloaded = appIsSchoolOverloaded() === 1;
+
+        const hospitalDeficit = appGetHospitalDeficit();
+        const hospitalOverloaded = appIsHospitalOverloaded() === 1;
+
         const averageCongestion = appGetAverageCongestion();
         const maxCongestion = appGetMaxCongestion();
 
@@ -65,10 +89,13 @@ createCitySimModule().then((Module) => {
         electricityEl.textContent = electricityDemandMW.toFixed(1);
         trafficEl.textContent = averageCongestion.toFixed(0);
 
+        schoolsEl.textContent = Math.round(schoolDemand).toLocaleString();
+        hospitalsEl.textContent = Math.round(hospitalDemand).toLocaleString();
+
         cityView.update({ population, trafficPercent:maxCongestion, electricityOverloaded, electricityUsageRatio: electricityDemandMW / electricityCapacityMW, waterOverloaded, waterUsageRatio: waterDemandML / waterCapacityML});
         
         renderRoadList();
-        renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion});
+        renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion, schoolOverloaded, schoolDeficit, hospitalOverloaded, hospitalDeficit});
     }
 
     function renderRoadList() {
@@ -82,13 +109,19 @@ createCitySimModule().then((Module) => {
         roadListEL.innerHTML = items.join('');
     }
 
-    function renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion}) {
+    function renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion, schoolOverloaded, schoolDeficit, hospitalOverloaded, hospitalDeficit}) {
         const items = [];
         if (electricityOverloaded) {
             items.push(`^ Electricity deficit: ${electricityDeficitMW.toFixed(1)} MW short of demand`);
         }
         if (waterOverloaded) {
             items.push(`^ Water deficit: ${waterDeficitML.toFixed(1)} ML/day short of demand`);
+        }
+        if (schoolOverloaded) {
+            items.push(`^ School places short by ${Math.round(schoolDeficit).toLocaleString()} students`);
+        }
+        if (hospitalOverloaded) {
+            items.push(`^ Hospital beds short by ${Math.round(hospitalDeficit).toLocaleString()}`);
         }
         if (maxCongestion >= 90) {
             items.push(`^ Serve road congestion on atleast one route`);

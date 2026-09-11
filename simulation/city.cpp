@@ -3,9 +3,12 @@
 
 City::City(const std::string& name, long initialPopulation, double growthRate) 
 : name_(name), population_(initialPopulation, growthRate), electricity_(INITIAL_ELECTRICITY_CAPACITY_MW),
-water_(INITIAL_WATER_CAPACITY_ML), transport_() {
+water_(INITIAL_WATER_CAPACITY_ML), transport_(), school_(INITIAL_SCHOOL_CAPACITY_STUDENTS),
+hospital_(INITIAL_HOSPITAL_CAPACITY_BEDS) {
 
     transport_.updateTraffic(calculateVehiclesPerDistrict());
+    school_.updateDemand(getSchoolDemandStudents());
+    hospital_.updateDemand(getHospitalDemandBeds());
 }
 
 std::vector<double> City::calculateVehiclesPerDistrict() const {
@@ -19,6 +22,8 @@ void City::stepYear() {
     electricity_.updateDemand(getElectricityDemandMW());
     water_.updateDemand(getWaterDemandML());
     transport_.updateTraffic(calculateVehiclesPerDistrict());
+    school_.updateDemand(getSchoolDemandStudents());
+    hospital_.updateDemand(getHospitalDemandBeds());
 }
 
 const std::string& City::getName() const {
@@ -35,6 +40,14 @@ double City::getWaterDemandML() const {
 
 double City::getElectricityDemandMW() const {
     return static_cast<double>(getPopulation()) * ELECTRICITY_PER_PERSON_MW;
+}
+
+double City::getSchoolDemandStudents() const {
+    return static_cast<double>(getPopulation()) * SCHOOL_AGE_FRACTION;
+}
+
+double City::getHospitalDemandBeds() const {
+    return static_cast<double>(getPopulation()) * HOSPITAL_BEDS_PER_CAPITA;
 }
 /*
 double City::getTrafficLoadPercent() const {
@@ -67,12 +80,45 @@ bool City::isWaterOverloaded() const {
     return water_.isOverloaded();
 }
 
+
+double City::getSchoolCapacityStudents() const {
+    return school_.getCapacityStudents();
+}
+
+double City::getSchoolDeficitStudents() const {
+    return school_.getDeficitStudents();
+}
+
+bool City::isSchoolOverloaded() const {
+    return school_.isOverloaded();
+}
+
+double City::getHospitalCapacityBeds() const {
+    return hospital_.getCapacityBeds();
+}
+
+double City::getHospitalDeficitBeds() const {
+    return hospital_.getDeficitBeds();
+}
+
+bool City::isHospitalOverloaded() const {
+    return hospital_.isOverloaded();
+}
+
 void City::setElectricityCapacityMW(double capacityMW) {
     electricity_.setCapacityMW(capacityMW);
 }
 
 void City::setWaterCapacityML(double capacityML) {
     water_.setCapacityML(capacityML);
+}
+
+void City::setSchoolCapacityStudents(double capacityStudents) {
+    school_.setCapacityStudents(capacityStudents);
+}
+
+void City::setHospitalCapacityBeds(double capacityBeds) {
+    hospital_.setCapacityBeds(capacityBeds);
 }
 
 int City::getRoadCount() const {

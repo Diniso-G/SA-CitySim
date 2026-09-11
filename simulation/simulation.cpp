@@ -28,6 +28,14 @@ double Simulation::getWaterDemandML() const {
 double Simulation::getElectricityDemandMW() const {
     return city_.getElectricityDemandMW();
 }
+
+double Simulation::getSchoolDemandStudents() const {
+    return city_.getSchoolDemandStudents();
+}
+
+double Simulation::getHospitalDemandBeds() const {
+    return city_.getHospitalDemandBeds();
+}
 /*
 double Simulation::getTrafficLoadPercent() const {
     return city_.getTrafficLoadPercent();
@@ -55,6 +63,31 @@ double Simulation::getWaterDeficitML() const {
 
 bool Simulation::isWaterOverloaded() const {
     return city_.isWaterOverloaded();
+}
+
+
+double Simulation::getSchoolCapacityStudents() const {
+    return city_.getSchoolCapacityStudents();
+}
+
+double Simulation::getSchoolDeficitStudents() const {
+    return city_.getSchoolDeficitStudents();
+}
+
+bool Simulation::isSchoolOverloaded() const {
+    return city_.isSchoolOverloaded();
+}
+
+double Simulation::getHospitalCapacityBeds() const {
+    return city_.getHospitalCapacityBeds();
+}
+
+double Simulation::getHospitalDeficitBeds() const {
+    return city_.getHospitalDeficitBeds();
+}
+
+bool Simulation::isHospitalOverloaded() const {
+    return city_.isHospitalOverloaded();
 }
 
 int Simulation::getRoadCount() const {

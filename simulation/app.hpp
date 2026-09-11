@@ -23,6 +23,17 @@ extern "C" {
     EMSCRIPTEN_KEEPALIVE double app_get_water_deficit();
     EMSCRIPTEN_KEEPALIVE int app_is_water_overloaded();
 
+    EMSCRIPTEN_KEEPALIVE double app_get_school_demand();
+    EMSCRIPTEN_KEEPALIVE double app_get_hospital_demand();
+
+    EMSCRIPTEN_KEEPALIVE double app_get_school_capacity();
+    EMSCRIPTEN_KEEPALIVE double app_get_school_deficit();
+    EMSCRIPTEN_KEEPALIVE int app_is_school_overloaded();
+
+    EMSCRIPTEN_KEEPALIVE double app_get_hospital_capacity();
+    EMSCRIPTEN_KEEPALIVE double app_get_hospital_deficit();
+    EMSCRIPTEN_KEEPALIVE int app_is_hospital_overloaded();
+
     EMSCRIPTEN_KEEPALIVE int app_get_road_count();
     EMSCRIPTEN_KEEPALIVE const char* app_get_road_name(int index);
     EMSCRIPTEN_KEEPALIVE double app_get_road_congestion(int index);
