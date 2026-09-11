@@ -73,6 +73,9 @@ createCitySimModule().then((Module) => {
         const schoolDemand = appGetSchoolDemand();
         const hospitalDemand = appGetHospitalDemand();
 
+        const schoolCapacity = appGetSchoolCapacity();
+        const hospitalCapacity = appGetHospitalCapacity();
+
         const schoolDeficit = appGetSchoolDeficit();
         const schoolOverloaded = appIsSchoolOverloaded() === 1;
 
@@ -81,6 +84,13 @@ createCitySimModule().then((Module) => {
 
         const averageCongestion = appGetAverageCongestion();
         const maxCongestion = appGetMaxCongestion();
+
+        const roadCount = appGetRoadCount();
+        const roadCongestions = [];
+
+        for (let i = 0; i < roadCount; i++) {
+            roadCongestions.push(appGetRoadCongestion(i));
+        }
 
         yearEl.textContent = appGetYear();
         populationEl.textContent = population.toLocaleString();
@@ -92,7 +102,17 @@ createCitySimModule().then((Module) => {
         schoolsEl.textContent = Math.round(schoolDemand).toLocaleString();
         hospitalsEl.textContent = Math.round(hospitalDemand).toLocaleString();
 
-        cityView.update({ population, trafficPercent:maxCongestion, electricityOverloaded, electricityUsageRatio: electricityDemandMW / electricityCapacityMW, waterOverloaded, waterUsageRatio: waterDemandML / waterCapacityML});
+        cityView.update({ population, 
+            electricityOverloaded, 
+            electricityUsageRatio: electricityDemandMW / electricityCapacityMW, 
+            waterOverloaded, 
+            waterUsageRatio: waterDemandML / waterCapacityML,
+            schoolOverloaded, 
+            schoolUsageRatio: schoolDemand / schoolCapacity, 
+            hospitalOverloaded, 
+            hospitalUsageRatio: hospitalDemand / hospitalCapacity,
+            roadCongestions
+        });
         
         renderRoadList();
         renderEvents({ electricityOverloaded, electricityDeficitMW, waterOverloaded, waterDeficitML, maxCongestion, schoolOverloaded, schoolDeficit, hospitalOverloaded, hospitalDeficit});
