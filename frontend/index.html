@@ -17,6 +17,34 @@
         <h1>SA-CitySim</h1>
         <p class="disclaimer">Simulated data-fictional</p>
 
+        <div class="app-layout">
+            <aside class="sidebar sidebar-left">
+            <div class="scenarios">
+            <h3>SCENARIOS</h3>
+            <p class="disclaimer">Triggering a scenario permanently changes city state until reset.</p>
+
+            <p class="scenario-group-label">Failure and Decline</p>
+            <button id="scenarioPowerFailure">Power Station Failure</button>
+            <button id="scenarioPipelineFailure">Water Pipeline Failure</button>
+            <button id="scenarioRoadClosure">Road Closure (Central-East)</button>
+            <button id="scenarioDrought">Drought</button>
+            <button id="scenarioFlood">Flood</button>
+            <button id="scenarioEconomicDecline">Economic Decline</button>
+
+            <p class="scenario-group-label">Growth and Investment</p>
+            <button id="scenarioNewHousing">New Housing Development</button>
+            <button id="scenarioNewPowerStation">New Power Station</button>
+            <button id="scenarioNewReservoir">New Water Reservoir</button>
+            <button id="scenarioPopulationSurge">Population Growth Surge</button>
+            <button id="scenarioNewRoad">New Road</button>
+            <button id="scenarioSchoolConstruction">School Construction</button>
+            <button id="scenarioHospitalConstruction">Hospital Construction</button>
+            </div>
+            </aside>
+        </div>
+
+        <main class="main-column">
+
         <div class="dashboard">
             <div class="metric">
                 <span class="label">Population</span>
@@ -48,40 +76,7 @@
                 <span class="unit">beds</span>
             </div>
         </div>
-
         <div id="cityView"></div>
-        <div class="events">
-            <h3>EVENTS</h3>
-            <ul id="events"></ul>
-        </div>
-
-        <div class="roads">
-            <h3>ROADS</h3>
-            <ul id="roadList"></ul>
-        </div>
-
-        <div class="scenarios">
-            <h3>SCENARIOS</h3>
-            <p class="disclaimer">Triggering a scenario permanently changes city state until reset.</p>
-
-            <p class="scenario-group-label">Failure and Decline</p>
-            <button id="scenarioPowerFailure">Power Station Failure</button>
-            <button id="scenarioPipelineFailure">Water Pipeline Failure</button>
-            <button id="scenarioRoadClosure">Road Closure (Central-East)</button>
-            <button id="scenarioDrought">Drought</button>
-            <button id="scenarioFlood">Flood</button>
-            <button id="scenarioEconomicDecline">Economic Decline</button>
-
-            <p class="scenario-group-label">Growth and Investment</p>
-            <button id="scenarioNewHousing">New Housing Development</button>
-            <button id="scenarioNewPowerStation">New Power Station</button>
-            <button id="scenarioNewReservoir">New Water Reservoir</button>
-            <button id="scenarioPopulationSurge">Population Growth Surge</button>
-            <button id="scenarioNewRoad">New Road</button>
-            <button id="scenarioSchoolConstruction">School Construction</button>
-            <button id="scenarioHospitalConstruction">Hospital Construction</button>
-        </div>
-
         <div class="clock">
             <span class="year-label">YEAR</span>
             <span class="year" id="year">-</span>
@@ -94,6 +89,31 @@
             <button id="playBtn">Play</button>
             <button id="resetBtn">Reset</button>
         </div>
+
+        </main>
+        <aside class="sidebar sidebar-right">
+            <div class="events">
+            <h3>EVENTS</h3>
+            <ul id="events"></ul>
+        </div>
+
+        <div class="roads">
+            <h3>ROADS</h3>
+            <ul id="roadList"></ul>
+        </div>
+        
+        <div>
+            <h3>COMING SOON</h3>
+            <ul>
+                <li>Export simulation data (CSV/JSON)</li>
+                <li>Python-based statistics and scenario comparison</li>
+                <li>Backend: saved simulation, scenario storage</li>
+                <li>Database: persisted cities and simulated runs</li>
+            </ul>
+        </div>
+        </aside>
+
+    </div>
 
         <script src="../wasm/citysim.js"></script>
         <script type="module" src="main.js"></script>
