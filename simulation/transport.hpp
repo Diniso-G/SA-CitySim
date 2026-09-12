@@ -25,6 +25,8 @@ class Transport {
     double getMaxCongestionPercent() const;
     int getMostCongestedRoadIndex() const;
 
+    double getRoadCapacityVehicles(int index) const;
+
     private:
     std::vector<Road> roads_;
 

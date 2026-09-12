@@ -156,3 +156,11 @@ double City::getGrowthRate() const {
 void City::setRoadCapacity(int index, double capacityVehicles) {
     transport_.setRoadCapacity(index, capacityVehicles);
 }
+
+double City::getRoadCapacityVehicles(int index) const {
+    return transport_.getRoadCapacityVehicles(index);
+}
+
+void City::addPopulation(long additionalPeople) {
+    population_.addPeople(additionalPeople);
+}

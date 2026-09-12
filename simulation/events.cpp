@@ -14,6 +14,37 @@ void Events::apply(City& city, ScenarioType type) {
         case ScenarioType::PopulationGrowthSurge:
             city.setGrowthRate(POPULATION_SURGE_GROWTH_RATE);
             break;
+        case ScenarioType::Drought:
+            city.setWaterCapacityML(city.getWaterCapacityML() * DROUGHT_CAPACITY_MULTIPLIER);
+            break;
+        case ScenarioType::Flood:
+            city.setElectricityCapacityMW(city.getElectricityCapacityMW() * FLOOD_ELECTRICITY_MULTIPLIER);
+            for (int i = 0; i < city.getRoadCount(); ++i) {
+                double currentCapacity = city.getRoadCapacityVehicles(i);
+                city.setRoadCapacity(i, currentCapacity * FLOOD_ROAD_MULTIPLIER);
+            }
+            break;
+        case ScenarioType::EconomicDecline:
+            city.setGrowthRate(ECONOMIC_DECLINE_GROWTH_RATE);
+            break;
+        case ScenarioType::NewPowerStation:
+            city.setElectricityCapacityMW(city.getElectricityCapacityMW() + NEW_POWER_STATION_CAPACITY_MW);
+            break;
+        case ScenarioType::NewWaterReservoir:
+            city.setWaterCapacityML(city.getWaterCapacityML() + NEW_RESERVOIR_CAPACITY_ML);
+            break;
+        case ScenarioType::NewRoad:
+            city.setRoadCapacity(ROAD_CLOSURE_INDEX, city.getRoadCapacityVehicles(ROAD_CLOSURE_INDEX) + NEW_ROAD_CAPACITY_BONUS);
+            break;
+        case ScenarioType::SchoolConstruction:
+            city.setSchoolCapacityStudents(city.getSchoolCapacityStudents() + NEW_SCHOOL_CAPACITY_STUDENTS);
+            break;
+        case ScenarioType::HospitalConstruction:
+            city.setHospitalCapacityBeds(city.getHospitalCapacityBeds() + NEW_HOSPITAL_CAPACITY_BEDS);
+            break;
+        case ScenarioType::NewHousingDevelopment:
+            city.addPopulation(NEW_HOUSING_POPULATION_INFLUX);
+            break;
         case ScenarioType::None:
 
         default:

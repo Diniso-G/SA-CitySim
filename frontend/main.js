@@ -206,7 +206,9 @@ createCitySimModule().then((Module) => {
     });
 
     const SCENARIO_IDS = {POWER_STATION_FAILURE: 1, WATER_PIPELINE_FAILURE: 2,
-        ROAD_CLOSURE: 3, POPULATION_GROWTH_SURGE: 4
+        ROAD_CLOSURE: 3, POPULATION_GROWTH_SURGE: 4, DROUGHT: 5, FLOOD: 6, ECONOMIC_DECLINE: 7,
+        NEW_POWER_STATION: 8, NEW_WATER_RESERVOIR: 9, NEW_ROAD: 10, SCHOOL_CONSTRUCTION: 11,
+        HOSPITAL_CONSTRUCTION: 12, NEW_HOUSING_DEVELOPMENT: 13
     };
 
     document.getElementById('scenarioPowerFailure').addEventListener('click', () => {
@@ -226,6 +228,52 @@ createCitySimModule().then((Module) => {
 
     document.getElementById('scenarioPopulationSurge').addEventListener('click', () => {
         appTriggerScenario(SCENARIO_IDS.POPULATION_GROWTH_SURGE);
+        refreshDisplay();
+    });
+
+
+    document.getElementById('scenarioDrought').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.DROUGHT);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioFlood').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.FLOOD);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioEconomicDecline').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.ECONOMIC_DECLINE);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioNewHousing').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.NEW_HOUSING_DEVELOPMENT);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioNewPowerStation').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.NEW_POWER_STATION);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioNewReservoir').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.NEW_WATER_RESERVOIR);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioNewRoad').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.NEW_ROAD);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioSchoolConstruction').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.SCHOOL_CONSTRUCTION);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioHospitalConstruction').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.HOSPITAL_CONSTRUCTION);
         refreshDisplay();
     });
 });

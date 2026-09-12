@@ -10,6 +10,8 @@ class Population {
     double getGrowthRate() const;
     void setGrowthRate(double rate);
 
+    void addPeople(long additionalPeople);
+
     private:
     long count_;
     double growthRate_;

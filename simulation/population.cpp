@@ -19,3 +19,7 @@ double Population::getGrowthRate() const {
 void Population::setGrowthRate(double rate) {
     growthRate_ = rate;
 }
+
+void Population::addPeople(long additionalPeople) {
+    count_ += additionalPeople;
+}

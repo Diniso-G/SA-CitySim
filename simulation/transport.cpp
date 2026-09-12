@@ -67,6 +67,10 @@ double Transport::getMaxCongestionPercent() const {
     return maxPercent;
 }
 
+double Transport::getRoadCapacityVehicles(int index) const {
+    return roads_.at(index).capacityVehicles;
+}
+
 int Transport::getMostCongestedRoadIndex() const {
     if (roads_.empty()) return -1;
     int bestIndex = 0;

@@ -41,6 +41,9 @@ class City {
     double getHospitalDeficitBeds() const;
     bool isHospitalOverloaded() const;
 
+    double getRoadCapacityVehicles(int index) const;
+    void addPopulation(long additionalPeople);
+
     void setElectricityCapacityMW(double capacityMW);
     void setWaterCapacityML(double capacityML);
 

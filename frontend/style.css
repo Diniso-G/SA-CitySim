@@ -196,3 +196,11 @@ h1 {
 .scenarios button:hover {
     background: #263043;
 }
+
+.scenario-group-label {
+    font-size: 0.7rem;
+    color: #8592a6;
+    margin: 12px 0 2px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
