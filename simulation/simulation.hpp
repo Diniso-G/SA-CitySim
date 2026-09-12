@@ -1,6 +1,7 @@
 #pragma once
 
 #include "city.hpp"
+#include "events.hpp"
 #include <string>
 
 class Simulation {
@@ -43,6 +44,8 @@ class Simulation {
     double getAverageCongestionPercent() const;
     double getMaxCongestionPercent() const;
     int getMostCongestedRoadIndex() const;
+
+    void applyScenario(int scenarioId);
 
     private:
     int currentYear_;

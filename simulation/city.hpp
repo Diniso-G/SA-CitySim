@@ -54,6 +54,11 @@ class City {
     double getMaxCongestionPercent() const;
     int getMostCongestedRoadIndex() const;
 
+    void setGrowthRate(double rate);
+    double getGrowthRate() const;
+
+    void setRoadCapacity(int index, double capacityVehicles);
+
     private:
     std::string name_;
     Population population_;

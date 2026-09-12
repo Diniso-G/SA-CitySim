@@ -1,4 +1,5 @@
 #include "simulation.hpp"
+#include "events.hpp"
 
 Simulation::Simulation(int startYear, City city) : currentYear_(startYear), city_(city) {}
 
@@ -111,4 +112,8 @@ double Simulation::getMaxCongestionPercent() const {
 
 int Simulation::getMostCongestedRoadIndex() const {
     return city_.getMostCongestedRoadIndex();
+}
+
+void Simulation::applyScenario(int scenarioId) {
+    Events::apply(city_, static_cast<Events::ScenarioType>(scenarioId));
 }

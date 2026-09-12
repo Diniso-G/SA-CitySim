@@ -27,6 +27,12 @@ void Transport::updateTraffic(const std::vector<double>& vehiclesPerDistrict) {
 
 }
 
+void Transport::setRoadCapacity(int index, double capacityVehicles) {
+    if (index >= 0 && index < static_cast<int>(roads_.size())) {
+        roads_[index].capacityVehicles = capacityVehicles;
+    }
+}
+
 int Transport::getRoadCount() const {
     return static_cast<int>(roads_.size());
 }

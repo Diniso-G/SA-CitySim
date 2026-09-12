@@ -15,6 +15,8 @@ class Transport {
 
     void updateTraffic(const std::vector<double>& vehiclesPerDistrict);
 
+    void setRoadCapacity(int index, double capacityVehicles);
+
     int getRoadCount() const;
     const std::string& getRoadName(int index) const;
     double getRoadCongestionPercent(int index) const;

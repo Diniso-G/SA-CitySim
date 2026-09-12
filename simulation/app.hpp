@@ -40,4 +40,6 @@ extern "C" {
     EMSCRIPTEN_KEEPALIVE double app_get_average_congestion();
     EMSCRIPTEN_KEEPALIVE double app_get_max_congestion();
     EMSCRIPTEN_KEEPALIVE int app_get_most_congested_road_index();
+
+    EMSCRIPTEN_KEEPALIVE void app_trigger_scenario(int scenarioId);
 }

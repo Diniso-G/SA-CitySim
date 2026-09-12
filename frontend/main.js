@@ -37,6 +37,8 @@ createCitySimModule().then((Module) => {
     const appGetAverageCongestion = Module.cwrap('app_get_average_congestion', 'number', []);
     const appGetMaxCongestion = Module.cwrap('app_get_max_congestion', 'number', []);
 
+    const appTriggerScenario = Module.cwrap('app_trigger_scenario', null, ['number']);
+
     const yearEl = document.getElementById('year');
     const populationEl = document.getElementById('population');
 
@@ -200,6 +202,30 @@ createCitySimModule().then((Module) => {
     document.getElementById('resetBtn').addEventListener('click', () => {
         stopPlaying();
         appReset();
+        refreshDisplay();
+    });
+
+    const SCENARIO_IDS = {POWER_STATION_FAILURE: 1, WATER_PIPELINE_FAILURE: 2,
+        ROAD_CLOSURE: 3, POPULATION_GROWTH_SURGE: 4
+    };
+
+    document.getElementById('scenarioPowerFailure').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.POWER_STATION_FAILURE);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioPipelineFailure').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.WATER_PIPELINE_FAILURE);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioRoadClosure').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.ROAD_CLOSURE);
+        refreshDisplay();
+    });
+
+    document.getElementById('scenarioPopulationSurge').addEventListener('click', () => {
+        appTriggerScenario(SCENARIO_IDS.POPULATION_GROWTH_SURGE);
         refreshDisplay();
     });
 });

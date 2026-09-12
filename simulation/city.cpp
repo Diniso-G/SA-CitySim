@@ -144,3 +144,15 @@ double City::getMaxCongestionPercent() const {
 int City::getMostCongestedRoadIndex() const {
     return transport_.getMostCongestedRoadIndex();
 }
+
+void City::setGrowthRate(double rate) {
+    population_.setGrowthRate(rate);
+}
+
+double City::getGrowthRate() const {
+    return population_.getGrowthRate();
+}
+
+void City::setRoadCapacity(int index, double capacityVehicles) {
+    transport_.setRoadCapacity(index, capacityVehicles);
+}
