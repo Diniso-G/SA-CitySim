@@ -176,9 +176,59 @@ createCitySimModule().then((Module) => {
         for (let i = 0; i < roadCount; i++) {
             const option = document.createElement('option');
             option.value = i;
-            option.textContent - appGetRoadName(i);
+            option.textContent = appGetRoadName(i);
             roadSelectEl.appendChild(option);
         }
+    }
+
+    function captureSnapshot() {
+        return {
+            population: appGetPopulation(), electricityCapacity: appGetElectricityCapacity(),
+            waterCapacity: appGetWaterCapacity(), schoolCapacity: appGetSchoolCapacity(),
+            hospitalCapacity: appGetHospitalCapacity(), growthRate: appGetGrowthRate(),
+            roadCongestions: (() => {
+                const count = appGetRoadCount();
+                const arr = [];
+                for (let i = 0; i < count; i++) arr.push(appGetRoadCongestion(i));
+                return arr;
+            })()
+        };
+    }
+
+    function describeChange(label, before, after, unit, decimals = 1) {
+        const diff = after - before;
+        if (Math.abs(diff) < 0.001) return null;
+        const arrow = diff > 0 ? 'up' : 'down';
+        return `${label}: ${before.toFixed(decimals)} -> ${after.toFixed(decimals)} ${unit} (${arrow} ${Math.abs(diff).toFixed(decimals)})`;
+    }
+
+    function triggerScenario(scenarioId, scenarioLabel, roadIndex = -1) {
+        const before = captureSnapshot();
+        appTriggerScenario(scenarioId, roadIndex);
+        const after = captureSnapshot();
+        refreshDisplay();
+
+        const changes = [];
+        changes.push(describeChange('Population', before.population, after.population, 'people', 0));
+        changes.push(describeChange('Electricity capacity', before.electricityCapacity, after.electricityCapacity, 'MW'));
+        changes.push(describeChange('Water capacity', before.waterCapacity, after.waterCapacity, 'ML/day'));
+        changes.push(describeChange('School capacity', before.schoolCapacity, after.schoolCapacity, 'students', 0));
+        changes.push(describeChange('Hospital capacity', before.hospitalCapacity, after.hospitalCapacity, 'beds', 0));
+        changes.push(describeChange('Growth rate', before.growthRate * 100, after.growthRate * 100, '%'));
+
+        before.roadCongestions.forEach((beforeV, i) => {
+            const afterv = after.roadCongestions[i];
+            const roadName = appGetRoadName(i);
+            const change = describeChange(`${roadName} congestion`, beforeV, afterv, '%', 0);
+            if (change) changes.push(change);
+        });
+
+        const meaningfulChanges = changes.filter(Boolean);
+        lastScenarioPanel.style.display = 'block';
+        lastScenarioText.innerHTML = `<strong>${scenarioLabel}</strong> triggered.<br>` + 
+            (meaningfulChanges.length > 0 
+                ? meaningfulChanges.join('<br>') 
+                : 'No immediate change yet.');
     }
 
     appStart(); 
@@ -221,6 +271,37 @@ createCitySimModule().then((Module) => {
         appReset();
         refreshDisplay();
     });
+
+    const SCENARIOS = [
+        {id: 'scenarioPowerFailure', scenarioId: 1, label: 'Power Station Failure'},
+        {id: 'scenarioPipelineFailure', scenarioId: 2, label: 'Water Pipeline Failure'},
+        {id: 'scenarioRoadClosure', scenarioId: 3, label: 'Road Closure', usesRoad: true},
+        {id: 'scenarioPopulationSurge', scenarioId: 4, label: 'Population Growth Surge'},
+        {id: 'scenarioDrought', scenarioId: 5, label: 'Drought'},
+        {id: 'scenarioFlood', scenarioId: 6, label: 'Flood'},
+        {id: 'scenarioEconomicDecline', scenarioId: 7, label: 'Economic Decline'},
+        {id: 'scenarioNewPowerStation', scenarioId: 8, label: 'New Power Station'},
+        {id: 'scenarioNewWaterReservoir', scenarioId: 9, label: 'New Water Reservoir'},
+        {id: 'scenarioNewRoad', scenarioId: 10, label: 'New Road', usesRoad:true},
+        {id: 'scenarioSchoolConstruction', scenarioId: 11, label: 'School Construction'},
+        {id: 'scenarioHospitalConstruction', scenarioId: 12, label: 'Hospital Construction'},
+        {id: 'scenarioNewHousing', scenarioId: 13, label: 'New Housing Development'},
+        {id: 'scenarioRestoreGrowth', scenarioId: 14, label: 'Restore Normal Growth'}
+    ];
+
+    SCENARIOS.forEach(({ id }) => {
+  if (!document.getElementById(id)) {
+    console.error('Missing element for scenario id:', id);
+  }
+});
+
+    SCENARIOS.forEach(({id, scenarioId, label, usesRoad}) => {
+        document.getElementById(id).addEventListener('click', () => {
+            const roadIndex = usesRoad ? parseInt(roadSelectEl.value, 10) : -1;
+            triggerScenario(scenarioId, label, roadIndex);
+        });
+    });
+    /*
 
     const SCENARIO_IDS = {POWER_STATION_FAILURE: 1, WATER_PIPELINE_FAILURE: 2,
         ROAD_CLOSURE: 3, POPULATION_GROWTH_SURGE: 4, DROUGHT: 5, FLOOD: 6, ECONOMIC_DECLINE: 7,
@@ -292,5 +373,5 @@ createCitySimModule().then((Module) => {
     document.getElementById('scenarioHospitalConstruction').addEventListener('click', () => {
         appTriggerScenario(SCENARIO_IDS.HOSPITAL_CONSTRUCTION);
         refreshDisplay();
-    });
+    });*/
 });

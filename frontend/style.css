@@ -157,6 +157,33 @@ h1 {
     padding: 3px 0;
 }
 
+.comming-soon {
+    text-align: left;
+    background: #141924;
+    border: 1px dashed #2d3852;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.comming-soon h3 {
+    margin: 0 0 8px 0;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #8592a6;
+}
+
+.comming-soon ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #6b7890;
+    font-size: 0.85rem;
+}
+
+.comming-soon li {
+    padding: 2px 0;
+}
+
 .roads {
     text-align: left;
     background: #161d2b;

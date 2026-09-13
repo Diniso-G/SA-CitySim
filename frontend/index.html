@@ -37,16 +37,13 @@
             <p class="scenario-group-label">Growth and Investment</p>
             <button id="scenarioNewHousing">New Housing Development</button>
             <button id="scenarioNewPowerStation">New Power Station</button>
-            <button id="scenarioNewReservoir">New Water Reservoir</button>
+            <button id="scenarioNewWaterReservoir">New Water Reservoir</button>
             <button id="scenarioPopulationSurge">Population Growth Surge</button>
             <button id="scenarioNewRoad">New Road</button>
             <button id="scenarioSchoolConstruction">School Construction</button>
             <button id="scenarioHospitalConstruction">Hospital Construction</button>
-            </div>
 
-            <div class="last-scenario" id="lastScenarioPanel">
-                <h3>LAST SCENARIO</h3>
-                <p id="lastScenarioTexr"></p>
+            <button id="scenarioRestoreGrowth">Restore Normal Growth</button>
             </div>
             </aside>
 
@@ -108,8 +105,13 @@
             <h3>ROADS</h3>
             <ul id="roadList"></ul>
         </div>
+
+        <div class="last-scenario" id="lastScenarioPanel" style="display: none;">
+            <h3>LAST SCENARIO</h3>
+            <p id="lastScenarioText"></p>
+        </div>
         
-        <div>
+        <div class="comming-soon">
             <h3>COMING SOON</h3>
             <ul>
                 <li>Export simulation data (CSV/JSON)</li>
