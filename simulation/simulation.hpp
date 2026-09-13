@@ -44,8 +44,9 @@ class Simulation {
     double getAverageCongestionPercent() const;
     double getMaxCongestionPercent() const;
     int getMostCongestedRoadIndex() const;
+    double getGrowthRate() const;
 
-    void applyScenario(int scenarioId);
+    void applyScenario(int scenarioId, int roadIndex);
 
     private:
     int currentYear_;

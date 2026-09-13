@@ -1,6 +1,8 @@
 #include "events.hpp"
 
-void Events::apply(City& city, ScenarioType type) {
+void Events::apply(City& city, ScenarioType type, int roadIndex) {
+    const int targetRoad = (roadIndex >= 0 && roadIndex < city.getRoadCount()) ? roadIndex : ROAD_CLOSURE_INDEX;
+    
     switch (type) {
         case ScenarioType::PowerStationFailure:
             city.setElectricityCapacityMW(city.getElectricityCapacityMW() * POWER_FAILURE_CAPACITY_MULTIPLIER);
@@ -9,7 +11,7 @@ void Events::apply(City& city, ScenarioType type) {
             city.setWaterCapacityML(city.getWaterCapacityML() * PIPELINE_FAILURE_CAPACITY_MULTIPLIER);
             break;
         case ScenarioType::RoadClosure:
-            city.setRoadCapacity(ROAD_CLOSURE_INDEX, ROAD_CLOSURE_CAPACITY);
+            city.setRoadCapacity(targetRoad, ROAD_CLOSURE_CAPACITY);
             break;
         case ScenarioType::PopulationGrowthSurge:
             city.setGrowthRate(POPULATION_SURGE_GROWTH_RATE);
@@ -34,7 +36,7 @@ void Events::apply(City& city, ScenarioType type) {
             city.setWaterCapacityML(city.getWaterCapacityML() + NEW_RESERVOIR_CAPACITY_ML);
             break;
         case ScenarioType::NewRoad:
-            city.setRoadCapacity(ROAD_CLOSURE_INDEX, city.getRoadCapacityVehicles(ROAD_CLOSURE_INDEX) + NEW_ROAD_CAPACITY_BONUS);
+            city.setRoadCapacity(targetRoad, city.getRoadCapacityVehicles(ROAD_CLOSURE_INDEX) + NEW_ROAD_CAPACITY_BONUS);
             break;
         case ScenarioType::SchoolConstruction:
             city.setSchoolCapacityStudents(city.getSchoolCapacityStudents() + NEW_SCHOOL_CAPACITY_STUDENTS);
@@ -44,6 +46,10 @@ void Events::apply(City& city, ScenarioType type) {
             break;
         case ScenarioType::NewHousingDevelopment:
             city.addPopulation(NEW_HOUSING_POPULATION_INFLUX);
+            break;
+        
+        case ScenarioType::RestoreNormalGrowth:
+            city.setGrowthRate(BASELINE_GROWTH_RATE);
             break;
         case ScenarioType::None:
 

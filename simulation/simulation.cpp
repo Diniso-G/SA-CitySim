@@ -114,6 +114,10 @@ int Simulation::getMostCongestedRoadIndex() const {
     return city_.getMostCongestedRoadIndex();
 }
 
-void Simulation::applyScenario(int scenarioId) {
-    Events::apply(city_, static_cast<Events::ScenarioType>(scenarioId));
+void Simulation::applyScenario(int scenarioId, int roadIndex) {
+    Events::apply(city_, static_cast<Events::ScenarioType>(scenarioId), roadIndex);
+}
+
+double Simulation::getGrowthRate() const {
+    return city_.getGrowthRate();
 }

@@ -8,10 +8,12 @@ class Events {
         None = 0, PowerStationFailure = 1, WaterPipelineFailure = 2, RoadClosure = 3,
         PopulationGrowthSurge = 4, Drought = 5, Flood = 6, EconomicDecline = 7,
         NewPowerStation = 8, NewWaterReservoir = 9, NewRoad = 10, SchoolConstruction = 11,
-        HospitalConstruction = 12, NewHousingDevelopment = 13
+        HospitalConstruction = 12, NewHousingDevelopment = 13, RestoreNormalGrowth = 14
     };
 
-    static void apply(City& city, ScenarioType type);
+    static void apply(City& city, ScenarioType type, int roadIndex = -1);
+
+    static constexpr double BASELINE_GROWTH_RATE = 0.02;
 
     private:
 

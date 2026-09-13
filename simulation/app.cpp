@@ -32,9 +32,9 @@ void app_step_years(int numYears) {
     }
 }
 
-void app_trigger_scenario(int scenarioId) {
+void app_trigger_scenario(int scenarioId, int roadIndex) {
     if (g_simulation != nullptr) {
-        g_simulation->applyScenario(scenarioId);
+        g_simulation->applyScenario(scenarioId, roadIndex);
     } 
 }
 
@@ -146,3 +146,6 @@ int app_get_most_congested_road_index() {
     return g_simulation != nullptr ? g_simulation->getMostCongestedRoadIndex() : -1;
 }
 
+double app_get_growth_rate() {
+    return g_simulation != nullptr ? g_simulation->getGrowthRate() : 0.0;
+}

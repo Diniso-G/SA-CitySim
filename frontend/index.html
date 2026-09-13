@@ -23,6 +23,9 @@
             <h3>SCENARIOS</h3>
             <p class="disclaimer">Triggering a scenario permanently changes city state until reset.</p>
 
+            <label class="road-select-label" for="roadSelect">Target road for closurs/ new roads: </label>
+            <select id="roadSelect"></select>
+
             <p class="scenario-group-label">Failure and Decline</p>
             <button id="scenarioPowerFailure">Power Station Failure</button>
             <button id="scenarioPipelineFailure">Water Pipeline Failure</button>
@@ -40,8 +43,12 @@
             <button id="scenarioSchoolConstruction">School Construction</button>
             <button id="scenarioHospitalConstruction">Hospital Construction</button>
             </div>
+
+            <div class="last-scenario" id="lastScenarioPanel">
+                <h3>LAST SCENARIO</h3>
+                <p id="lastScenarioTexr"></p>
+            </div>
             </aside>
-        </div>
 
         <main class="main-column">
 

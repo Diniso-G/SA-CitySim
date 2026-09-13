@@ -37,7 +37,8 @@ createCitySimModule().then((Module) => {
     const appGetAverageCongestion = Module.cwrap('app_get_average_congestion', 'number', []);
     const appGetMaxCongestion = Module.cwrap('app_get_max_congestion', 'number', []);
 
-    const appTriggerScenario = Module.cwrap('app_trigger_scenario', null, ['number']);
+    const appTriggerScenario = Module.cwrap('app_trigger_scenario', null, ['number', 'number']);
+    const appGetGrowthRate = Module.cwrap('app_get_growth_rate', 'number', []);
 
     const yearEl = document.getElementById('year');
     const populationEl = document.getElementById('population');
@@ -48,6 +49,10 @@ createCitySimModule().then((Module) => {
 
     const schoolsEl = document.getElementById('schools');
     const hospitalsEl = document.getElementById('hospitals');
+
+    const roadSelectEl = document.getElementById('roadSelect');
+    const lastScenarioPanel = document.getElementById('lastScenarioPanel');
+    const lastScenarioText = document.getElementById('lastScenarioText');
 
     const playBtn = document.getElementById('playBtn');
     const eventsEL = document.getElementById('events');
@@ -165,7 +170,19 @@ createCitySimModule().then((Module) => {
         }
     }
 
+    function populateRoadSelect() {
+        const roadCount = appGetRoadCount();
+        roadSelectEl.innerHTML = '';
+        for (let i = 0; i < roadCount; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent - appGetRoadName(i);
+            roadSelectEl.appendChild(option);
+        }
+    }
+
     appStart(); 
+    populateRoadSelect();
     refreshDisplay();
 
     document.getElementById('stepBtn').addEventListener('click', () => {

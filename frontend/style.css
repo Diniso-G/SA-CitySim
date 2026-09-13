@@ -54,7 +54,7 @@ h1 {
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-bottom: 24px;
 }
@@ -233,4 +233,43 @@ h1 {
     margin: 12px 0 2px 0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+
+.road-select-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #8592a6;
+    margin-top: 4px;
+}
+
+#roadSelect {
+    width: 100%;
+    margin: 4px 0 8px 0;
+    padding: 6px;
+    background: #1c2536;
+    color: #e6ecf5;
+    border: 1px solid #2d3852;
+    border-radius: 4px;
+}
+
+.last-scenario {
+    text-align: left;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #1c2536;
+    border: 1px solid #2d3852;
+    border-radius: 6px;
+}
+
+.last-scenario h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #8592a6;
+}
+
+.last-scenario p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
 }
